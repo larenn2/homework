@@ -4,7 +4,7 @@ function calculateFinalPrice(baseCost, discount, tax) {
   const finalPrice =
     (baseCost - baseCost * (discount / 100)) * tax +
     (baseCost - baseCost * (discount / 100));
-  console.log(`Финальная цена: ${finalPrice}`);
+  return finalPrice;
 }
 
 calculateFinalPrice(200, 20, 0.5);
@@ -17,9 +17,9 @@ calculateFinalPrice(300, 40, 0.7);
 // Напишите функцию checkAccess, которая принимает имя пользователя и пароль. Если имя пользователя равно "admin" и пароль равен "123456", функция должна возвращать строку "Доступ разрешен", иначе — "Доступ запрещен".
 function checkAccess(userName, password) {
   if (userName === "admin" && password === "123456") {
-    console.log("Доступ разрешен");
+    return "Доступ разрешен";
   } else {
-    console.log("Доступ запрещен");
+    return "Доступ запрещен";
   }
 }
 checkAccess("admin", "123456");
@@ -35,19 +35,15 @@ checkAccess("qwewrert", "eqw123");
 function getTimeOfDay(time) {
   switch (true) {
     case time >= 0 && time <= 5:
-      console.log("Ночь");
-      break;
+      return "Ночь";
     case time >= 6 && time <= 11:
-      console.log("Утро");
-      break;
+      return "Утро";
     case time >= 12 && time <= 17:
-      console.log("День");
-      break;
+      return "День";
     case time >= 18 && time <= 23:
-      console.log("Вечер");
-      break;
+      return "Вечер";
     default:
-      console.log("Некорректное время");
+      return "Некорректное время";
   }
 }
 getTimeOfDay(23);
@@ -62,8 +58,9 @@ getTimeOfDay(23);
 function findFirstEven(start, end) {
   for (start; start < end; start++) {
     if (start % 2 === 0) {
-      console.log(start);
-      break;
+      return start;
+    } else {
+      return "Четных чисел нет";
     }
   }
 }
